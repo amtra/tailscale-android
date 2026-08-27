@@ -214,6 +214,7 @@ open class IPNService : VpnService(), libtailscale.IPNService {
         TSLog.d(TAG, "Including app: $packageName")
         allowApp(b, packageName)
       }
+      allowApp(b, applicationContext.packageName)
     } else {
       // Make sure to also exclude hard-coded apps that are known to cause issues
       packagesList += UninitializedApp.get().builtInDisallowedPackageNames
