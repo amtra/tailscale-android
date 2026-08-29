@@ -5,8 +5,10 @@ on:
     branches:
       - main
       - "release-branch/*"
+      - "launcher-shortcuts"
   pull_request:
     # all PRs on all branches
+  workflow_dispatch:
 
 jobs:
   build:
@@ -41,3 +43,9 @@ jobs:
 
       - name: Run tests
         run: make test
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: tailscale-debug-apk
+          path: tailscale-debug.apk
